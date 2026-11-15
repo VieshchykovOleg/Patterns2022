@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d34">
+  <title>Маршрут — конструктор подорожі</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./script.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Маршрут, на початок"><span class="brand-mark">✦</span> МАРШРУТ</a>
+      <span class="top-note">Маленька подорож, великий план</span>
+      <a class="top-link" href="https://github.com/VieshchykovOleg/Patterns2022" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ПЛАНУВАЛЬНИК ОДНОГО ДНЯ</div>
+          <h1 id="page-title">Зберіть день,<br><em>який запам’ятається.</em></h1>
+          <p>Оберіть місце та стиль, додайте зупинки — ми складемо маршрут, порахуємо час і орієнтовний бюджет.</p>
+          <a class="hero-cta" href="#planner">Створити маршрут <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+          <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="art-label label-one">01 / ВИРУШАЙТЕ</div><div class="art-label label-two">✦ ДИВІТЬСЯ ШИРШЕ</div>
+        </div>
+      </section>
+
+      <section class="planner" id="planner" aria-labelledby="planner-title">
+        <div class="section-heading"><span class="section-number">01</span><div><p class="kicker">ПРОСТО ПОЧАТИ</p><h2 id="planner-title">Ваш наступний маршрут</h2></div></div>
+        <div class="planner-grid">
+          <div class="workspace">
+            <section class="panel details-panel" aria-labelledby="details-title">
+              <div class="panel-heading"><span class="panel-icon">⌁</span><div><h3 id="details-title">Основне</h3><p>Куди та коли вирушаємо?</p></div></div>
+              <div class="field-grid">
+                <label class="field">Місце подорожі<input id="destination" type="text" maxlength="80" placeholder="Наприклад, Львів" autocomplete="off"></label>
+                <label class="field">Дата<input id="date" type="date"></label>
+              </div>
+              <fieldset class="style-field"><legend>Стиль подорожі</legend><div class="style-options">
+                <label class="style-option"><input type="radio" name="style" value="city" checked><span class="style-icon">🏛️</span><span><strong>Місто</strong><small>Культура й вулиці</small></span><span class="check-indicator"></span></label>
+                <label class="style-option"><input type="radio" name="style" value="nature"><span class="style-icon">⛰️</span><span><strong>Природа</strong><small>Спокій і краєвиди</small></span><span class="check-indicator"></span></label>
+              </div></fieldset>
+            </section>
+
+            <section class="panel activities-panel" aria-labelledby="activities-title">
+              <div class="panel-heading"><span class="panel-icon">＋</span><div><h3 id="activities-title">Зупинки на маршруті</h3><p>Додайте те, що хочете побачити й спробувати.</p></div></div>
+              <form id="activity-form" class="activity-form">
+                <label class="field">Тип активності<select id="activity-type"><option value="museum">Музей / пам’ятка</option><option value="food">Їжа / кав’ярня</option><option value="outdoor">Прогулянка</option></select></label>
+                <label class="field">Назва<input id="activity-title" type="text" maxlength="80" placeholder="Наприклад, Площа Ринок" required></label>
+                <button class="add-button" type="submit" aria-label="Додати активність">＋</button>
+              </form>
+              <div id="activity-list" class="activity-list" aria-live="polite"></div>
+              <button class="text-button" id="sample-button" type="button">✧ Додати приклад маршруту</button>
+            </section>
+          </div>
+
+          <aside class="summary-card" aria-labelledby="summary-title">
+            <div class="summary-top"><span class="summary-kicker">ВАШ ПЛАН / 01 ДЕНЬ</span><span class="summary-star">✳</span></div>
+            <h3 id="summary-title">Попередній<br>перегляд</h3>
+            <p class="summary-description" id="summary-description">Ваш маршрут починається з першої зупинки.</p>
+            <div class="summary-rule"></div>
+            <div class="summary-row"><span>Активності</span><strong id="activity-count">0</strong></div>
+            <div class="summary-row"><span>Час на зупинки</span><strong id="duration">0 год</strong></div>
+            <div class="summary-row"><span>Транспорт</span><strong id="transport-name">—</strong></div>
+            <div class="summary-row"><span>Проживання</span><strong id="stay-name">—</strong></div>
+            <div class="summary-rule"></div>
+            <div class="budget-label">ОРІЄНТОВНИЙ БЮДЖЕТ</div>
+            <div class="budget" id="budget">0 ₴</div>
+            <p class="budget-note">Активності + транспорт + проживання на день</p>
+            <button class="build-button" id="build-button" type="button">Сформувати маршрут <span>↗</span></button>
+            <p class="saved-note">Ваші зміни зберігаються у цьому браузері.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="result-section" id="result-section" hidden aria-labelledby="result-title">
+        <div class="section-heading"><span class="section-number">02</span><div><p class="kicker">ГОТОВО ДО ПОДОРОЖІ</p><h2 id="result-title">Ваш план на день</h2></div></div>
+        <div id="result" class="result-card"></div>
+      </section>
+
+      <section class="pattern-strip" aria-label="Патерни проєктування"><span>ЗРОБЛЕНО З П’ЯТИ ПАТЕРНІВ</span><div>Одинак <b>✳</b> Фабричний метод <b>✳</b> Абстрактна фабрика <b>✳</b> Будівельник <b>✳</b> Прототип</div></section>
+    </main>
+    <footer><span>✦ МАРШРУТ</span><span>Навчальний проєкт · Patterns2022</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
